@@ -2,34 +2,75 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
 <title>Gizlilik Politikası — Tokum</title>
 <style>
-  body { font-family: -apple-system, system-ui, Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; color: #1a1d23; line-height: 1.6; }
-  h1 { color: #1f2937; border-bottom: 2px solid #1f2937; padding-bottom: 8px; }
-  h2 { color: #1f2937; margin-top: 28px; font-size: 19px; }
-  h3 { font-size: 15px; margin-top: 18px; }
-  .tldr { background: #f5f2ea; border: 1px solid #1f2937; border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
-  .muted { color: #666; font-size: 13px; }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
-  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
-  th { background: #f5f2ea; }
-  hr { border: none; border-top: 1px solid #ddd; margin: 40px 0; }
-  .backbar { position: sticky; top: 0; z-index: 10; background: #fff; padding: 10px 0 12px; margin: -28px 0 6px; border-bottom: 1px solid #eee; }
-  .backbtn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; background: #1f2937; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; text-decoration: none; }
-  .backbtn:active { opacity: .85; }
+  /* Yeni yüz (K04 · Y2, 14.11.2026): uygulamanın renkleri (lavanta tuval · beyaz kart · patlıcan vurgu) ve başlık çubuğu.
+     Koyu tema: uygulamada seçilen tema (t1d-tema), yoksa telefonun teması. */
+  :root{color-scheme:light;--bg:#f6f2f9;--bg2:#ece8ef;--card:#fff;--tx:#1b161f;--t2:#564f5c;--bd:#e6e3ea;--ac-l:#f9e8fa;--ac-tx:#6b2470}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161219;--bg2:#2b272f;--card:#201c23;--tx:#f3f1f5;--t2:#cdc8d1;--bd:#332e37;--ac-l:#3d233e;--ac-tx:#e6b9e8}}
+  :root[data-theme=dark]{color-scheme:dark;--bg:#161219;--bg2:#2b272f;--card:#201c23;--tx:#f3f1f5;--t2:#cdc8d1;--bd:#332e37;--ac-l:#3d233e;--ac-tx:#e6b9e8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.6 Rubik,"Readex Pro",Mukta,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+  [id]{scroll-margin-top:84px}
+  .ust{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--bg);transition:box-shadow .15s}
+  .ust.kaydi{box-shadow:0 1px 0 var(--bd)}
+  .geri{width:48px;height:48px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--t2);cursor:pointer}
+  .geri svg{fill:currentColor}
+  .geri:active{transform:scale(.94)}
+  .geri:focus-visible{outline:2px solid var(--ac-tx);outline-offset:2px}
+  .ust-ad{min-width:0;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s}
+  .ust.kaydi .ust-ad{opacity:1}
+  main{max-width:760px;margin:0 auto;padding:4px 16px 48px}
+  h1{margin:4px 0 8px;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+  h2{margin:32px 0 8px;font-size:18px;line-height:1.3;font-weight:700}
+  h3{margin:20px 0 6px;font-size:15px}
+  a{color:var(--ac-tx)}
+  .iletisim{display:inline-flex;align-items:center;min-height:48px}
+  .muted{color:var(--t2);font-size:13px}
+  code{padding:1px 6px;border-radius:6px;background:var(--bg2);font-size:.9em;overflow-wrap:anywhere}
+  .tldr,.warn{margin:16px 0;padding:14px 16px;border-radius:16px;background:var(--ac-l)}
+  .tldr>strong:first-child,.warn>strong:first-child{color:var(--ac-tx)}
+  ul{padding-inline-start:22px}
+  li+li{margin-top:4px}
+  table{width:100%;margin:12px 0;border-collapse:separate;border-spacing:0;border:1px solid var(--bd);border-radius:16px;background:var(--card);overflow:hidden;font-size:14px}
+  th,td{padding:10px 14px;text-align:start;vertical-align:top}
+  .bas th{color:var(--t2);font-size:12px;font-weight:700}
+  tr+tr>*{border-top:1px solid var(--bd)}
+  hr{margin:40px 0;border:0;border-top:1px solid var(--bd)}
+  @media (max-width:600px){
+    table,tbody,tr,td{display:block}
+    .bas{display:none}
+    tr{padding:12px 14px}
+    tr+tr{border-top:1px solid var(--bd)}
+    .bas+tr{border-top:0}
+    tr+tr>*{border-top:0}
+    td{padding:0}
+    td:first-child{font-weight:700}
+    td+td{margin-top:6px}
+    td[data-l]::before{content:attr(data-l);display:block;color:var(--t2);font-size:12px;font-weight:700}
+  }
+  @media (prefers-reduced-motion:reduce){.ust,.ust-ad{transition:none}}
 </style>
+<script>
+  // Uygulamada seçilen tema (Ayarlar → Görünüm), boyamadan önce. Yoksa telefonun teması (CSS).
+  try { var t = localStorage.getItem("t1d-tema"); if (t === "acik" || t === "koyu") document.documentElement.setAttribute("data-theme", t === "koyu" ? "dark" : "light"); } catch (e) { /* depo yok: sistem teması */ }
+</script>
 </head>
 <body>
 
-<div class="backbar"><button type="button" class="backbtn" id="backBtn">← Geri</button></div>
+<header class="ust" id="ust">
+  <button type="button" class="geri" id="backBtn" aria-label="Geri" title="Geri"><svg viewBox="0 -960 960 960" width="20" height="20" aria-hidden="true"><path d="m283.8-445.93 220.07 220.06q10.2 10.22 10.31 24 .12 13.78-10.07 24.08-10.2 10.33-24.07 10.21-13.87-.12-24.15-10.31l-278-278q-5.46-5.52-7.94-11.48-2.49-5.97-2.49-12.66t2.49-12.63q2.48-5.95 7.94-11.45l278.24-278.24q10.55-10.19 24.17-10.19 13.61 0 23.81 10.19 10.19 10.44 10.19 24.09 0 13.66-10.19 23.89L283.8-514.07h488.11q14.65 0 24.48 9.7t9.83 24.37q0 14.67-9.83 24.37-9.83 9.7-24.48 9.7H283.8Z"/></svg></button>
+  <span class="ust-ad" id="ustAd" aria-hidden="true"></span>
+</header>
+<main>
 
 <h1>Gizlilik Politikası — Tokum</h1>
-<p class="muted">Yürürlük tarihi: <strong>09.11.2026</strong> · Sürüm 2.5</p>
+<p class="muted">Yürürlük tarihi: <strong>14.11.2026</strong> · Sürüm 2.6</p>
 
 <div class="tldr">
-<strong>Özet:</strong> Tokum kayıtlarınızı (öğün günlüğü, favoriler, hedefler, profil) <strong>yalnızca kendi cihazınızda</strong> saklar. Bu verileri sunucularımıza göndermeyiz, görmeyiz, depolamayız. Hesap açmanız gerekmez. Yalnızca isteğe bağlı çevrimiçi özellikler (internet besin araması, barkod sorgusu, AI öğün analizi) sınırlı veriyi ilgili servise gönderir; ayrıca abonelik durumunu doğrulamak için açılışta Google Play ve RevenueCat ile satın alma/cihaz bilgisi işlenir — hepsi aşağıda tek tek açıklanmıştır. Android'de isterseniz Health Connect'ten <strong>yalnızca günlük adım sayınızı</strong> okuruz; bu sayı saklanmaz ve cihazınızdan çıkmaz. <strong>Konum izni istemiyoruz; reklam ağı ve izleyici (tracker) kullanmıyoruz.</strong>
+<strong>Özet:</strong> Tokum kayıtlarınızı (öğün günlüğü, favoriler, hedefler, profil) <strong>yalnızca kendi cihazınızda</strong> saklar. Bu verileri sunucularımıza göndermeyiz, görmeyiz, depolamayız. Hesap açmanız gerekmez. Yalnızca isteğe bağlı çevrimiçi özellikler (internet besin araması, barkod sorgusu, AI ile öğün analizi, besin etiketi okuma ve tarif içe aktarma) sınırlı veriyi ilgili servise gönderir; ayrıca abonelik durumunu doğrulamak için açılışta Google Play ve RevenueCat ile satın alma/cihaz bilgisi işlenir — hepsi aşağıda tek tek açıklanmıştır. Android'de isterseniz Health Connect'ten <strong>yalnızca günlük adım sayınızı</strong> okuruz; bu sayı saklanmaz ve cihazınızdan çıkmaz. <strong>Konum izni istemiyoruz; reklam ağı ve izleyici (tracker) kullanmıyoruz.</strong>
 </div>
 
 <h2>1. Kimiz?</h2>
@@ -38,26 +79,28 @@
 
 <h2>2. Hangi verileri işliyoruz ve nerede saklanıyor?</h2>
 <table>
-  <tr><th>Veri</th><th>Nerede</th><th>Sunucuya gider mi?</th></tr>
-  <tr><td>Öğün günlüğü (besin, porsiyon, karbonhidrat/yağ/protein/kalori, saat)</td><td>Cihazınızın yerel deposu (<code>meal:YYYY-AA-GG</code>)</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Profil (ad, dil, günlük hedefler, tema, bildirim tercihleri)</td><td>Cihaz</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Favori besinler / favori öğünler</td><td>Cihaz</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Kendi besinleriniz (etiketten girdikleriniz), tarifleriniz ve son kullandığınız kalemler</td><td>Cihaz</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Tartı kayıtlarınız, su kaydınız ve aralıklı oruç zamanlayıcısı (isteğe bağlı)</td><td>Cihaz (<code>kilo:YYYY-AA-GG</code>, <code>su:YYYY-AA-GG</code>, <code>oruc</code>)</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Tahmini kalori hesabı için girdiğiniz beden bilgisi (cinsiyet, doğum yılı, boy, aktivite düzeyi — isteğe bağlı) ve hedef kilonuz</td><td>Cihaz (profil)</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Günlük adım sayınız (yalnızca Android'de ve izin verirseniz — bkz. 3.2)</td><td>Hiçbir yerde saklanmaz; ekranda gösterilir</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Kullanım sayaçları (AI, barkod ve internet araması kotası)</td><td>Cihaz</td><td><strong>Hayır</strong></td></tr>
-  <tr><td>Yedek dosyası (.html)</td><td>Sizin seçtiğiniz yer (Drive, e-posta…)</td><td>Yalnızca <strong>siz</strong> gönderirsiniz; biz erişemeyiz</td></tr>
+  <tr class="bas"><th>Veri</th><th>Nerede</th><th>Sunucuya gider mi?</th></tr>
+  <tr><td>Öğün günlüğü (besin, porsiyon, karbonhidrat/yağ/protein/kalori, saat)</td><td data-l="Nerede">Cihazınızın yerel deposu (<code>meal:YYYY-AA-GG</code>)</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Profil (ad, dil, günlük hedefler, tema, bildirim tercihleri)</td><td data-l="Nerede">Cihaz</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Favori besinler / favori öğünler</td><td data-l="Nerede">Cihaz</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Kendi besinleriniz (etiketten girdikleriniz), tarifleriniz ve son kullandığınız kalemler</td><td data-l="Nerede">Cihaz</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Tartı kayıtlarınız, su kaydınız ve aralıklı oruç zamanlayıcısı (isteğe bağlı)</td><td data-l="Nerede">Cihaz (<code>kilo:YYYY-AA-GG</code>, <code>su:YYYY-AA-GG</code>, <code>oruc</code>)</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Tahmini kalori hesabı için girdiğiniz beden bilgisi (cinsiyet, doğum yılı, boy, aktivite düzeyi — isteğe bağlı) ve hedef kilonuz</td><td data-l="Nerede">Cihaz (profil)</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Günlük adım sayınız (yalnızca Android'de ve izin verirseniz — bkz. 3.2)</td><td data-l="Nerede">Hiçbir yerde saklanmaz; ekranda gösterilir</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Kullanım sayaçları (AI, barkod ve internet araması kotası)</td><td data-l="Nerede">Cihaz</td><td data-l="Sunucuya gider mi?"><strong>Hayır</strong></td></tr>
+  <tr><td>Yedek dosyası (.html)</td><td data-l="Nerede">Sizin seçtiğiniz yer (Drive, e-posta…)</td><td data-l="Sunucuya gider mi?">Yalnızca <strong>siz</strong> gönderirsiniz; biz erişemeyiz</td></tr>
 </table>
 <p class="muted">Uygulamada hesap, giriş, profil eşleştirme veya analitik SDK yoktur. Reklam gösterilmez.</p>
 
 <h2>3. Üçüncü taraf servisler (yalnızca ilgili özelliği kullanırsanız)</h2>
 <table>
-  <tr><th>Özellik</th><th>Giden veri</th><th>Alıcı</th><th>Saklanıyor mu?</th></tr>
-  <tr><td>İnternet besin araması</td><td>Yazdığınız arama metni (ör. "yulaf")</td><td>USDA FoodData Central (Cloudflare Worker proxy üzerinden) · Open Food Facts</td><td>Tarafımızca saklanmaz</td></tr>
-  <tr><td>Barkod ile ürün ekleme</td><td>Yalnızca barkod numarası</td><td>Open Food Facts</td><td>Tarafımızca saklanmaz</td></tr>
-  <tr><td>AI öğün analizi (metin)</td><td>Yazdığınız öğün metni</td><td>Cloudflare Worker → Google Gemini</td><td>Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
-  <tr><td>AI öğün analizi (fotoğraf)</td><td>Seçtiğiniz/çektiğiniz yemek fotoğrafı (küçültülmüş)</td><td>Cloudflare Worker → Google Gemini</td><td>Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
+  <tr class="bas"><th>Özellik</th><th>Giden veri</th><th>Alıcı</th><th>Saklanıyor mu?</th></tr>
+  <tr><td>İnternet besin araması</td><td data-l="Giden veri">Yazdığınız arama metni (ör. "yulaf")</td><td data-l="Alıcı">USDA FoodData Central (Cloudflare Worker proxy üzerinden) · Open Food Facts</td><td data-l="Saklanıyor mu?">Tarafımızca saklanmaz</td></tr>
+  <tr><td>Barkod ile ürün ekleme</td><td data-l="Giden veri">Yalnızca barkod numarası</td><td data-l="Alıcı">Open Food Facts</td><td data-l="Saklanıyor mu?">Tarafımızca saklanmaz</td></tr>
+  <tr><td>AI öğün analizi (metin)</td><td data-l="Giden veri">Yazdığınız öğün metni</td><td data-l="Alıcı">Cloudflare Worker → Google Gemini</td><td data-l="Saklanıyor mu?">Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
+  <tr><td>AI öğün analizi (fotoğraf)</td><td data-l="Giden veri">Seçtiğiniz/çektiğiniz yemek fotoğrafı (küçültülmüş)</td><td data-l="Alıcı">Cloudflare Worker → Google Gemini</td><td data-l="Saklanıyor mu?">Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
+  <tr><td>Besin etiketi okuma</td><td data-l="Giden veri">Çektiğiniz/seçtiğiniz etiket fotoğrafı (küçültülmüş)</td><td data-l="Alıcı">Cloudflare Worker → Google Gemini</td><td data-l="Saklanıyor mu?">Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
+  <tr><td>Tarif içe aktarma</td><td data-l="Giden veri">Yapıştırdığınız malzeme metni ya da tarif fotoğrafı (küçültülmüş). Bağlantıyla aktarımda adresi Cloudflare Worker açar; sayfadan alınan malzeme listesi Gemini'ye gider.</td><td data-l="Alıcı">Cloudflare Worker → Google Gemini</td><td data-l="Saklanıyor mu?">Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
 </table>
 <p>Barkod okuma <strong>cihazınızda</strong> yapılır: fotoğraf çözümlemesi tamamen uygulama içinde gerçekleşir, yalnızca çözülen numara sorgulanır. Uygulama <strong>kamera izni istemez</strong>; fotoğraf, sisteminizin kendi kamera/galeri seçicisiyle alınır.</p>
 
@@ -97,7 +140,7 @@
 <p>Politika güncellenirse bu sayfadaki sürüm numarası ve yürürlük tarihi değişir; önemli değişiklikler uygulama içinde duyurulur.</p>
 
 <h2>10. İletişim</h2>
-<p><a href="mailto:cuneyt.arabul@gmail.com">cuneyt.arabul@gmail.com</a></p>
+<p><a class="iletisim" href="mailto:cuneyt.arabul@gmail.com">cuneyt.arabul@gmail.com</a></p>
 
 <hr />
 
@@ -106,11 +149,11 @@
      bu bloğu yanlış kaynak dille işler. -->
 <section lang="en">
 
-<h1>Privacy Policy — Tokum (English)</h1>
-<p class="muted">Effective date: <strong>9 November 2026</strong> · Version 2.5</p>
+<h1 id="en">Privacy Policy — Tokum (English)</h1>
+<p class="muted">Effective date: <strong>14 November 2026</strong> · Version 2.6</p>
 
 <div class="tldr">
-<strong>Summary:</strong> Tokum stores your records (meal diary, favorites, goals, profile) <strong>only on your own device</strong>. We never send, see or store them on our servers. No account is needed. Only optional online features (online food search, barcode lookup, AI meal analysis) send limited data to the related service, and subscription status is verified with Google Play and RevenueCat. On Android, if you choose, we read <strong>only your daily step count</strong> from Health Connect; it is not stored and never leaves your device. <strong>We do not ask for location permission and we use no ad networks or trackers.</strong>
+<strong>Summary:</strong> Tokum stores your records (meal diary, favorites, goals, profile) <strong>only on your own device</strong>. We never send, see or store them on our servers. No account is needed. Only optional online features (online food search, barcode lookup, and AI meal analysis, nutrition label reading and recipe import) send limited data to the related service, and subscription status is verified with Google Play and RevenueCat. On Android, if you choose, we read <strong>only your daily step count</strong> from Health Connect; it is not stored and never leaves your device. <strong>We do not ask for location permission and we use no ad networks or trackers.</strong>
 </div>
 
 <h2>1. Who we are</h2>
@@ -124,6 +167,8 @@
   <li><strong>Online food search</strong> — your search text goes to USDA FoodData Central (via our Cloudflare Worker proxy) and Open Food Facts.</li>
   <li><strong>Barcode lookup</strong> — only the barcode number goes to Open Food Facts. Decoding happens on your device; the app requests <strong>no camera permission</strong> and uses the system photo/camera picker.</li>
   <li><strong>AI meal analysis</strong> — the meal text or the (resized) meal photo is sent through our Cloudflare Worker to Google Gemini, not stored on our servers. Google keeps prompts and responses for 55 days solely to detect and prevent abuse and does not use them to improve its products.</li>
+  <li><strong>Nutrition label reading</strong> — the (resized) label photo you take or pick is sent through our Cloudflare Worker to Google Gemini, with the same terms as AI meal analysis.</li>
+  <li><strong>Recipe import</strong> — the ingredient text you paste or the (resized) recipe photo is sent through our Cloudflare Worker to Google Gemini, with the same terms. For a link, our Worker opens the address; the ingredient list taken from the page goes to Gemini.</li>
 </ul>
 
 <h2>3.1 Subscriptions &amp; purchases (Pro)</h2>
@@ -162,9 +207,11 @@
 <p>If this policy changes, the version number and effective date on this page are updated; significant changes are announced inside the app.</p>
 
 <h2>10. Contact</h2>
-<p><a href="mailto:cuneyt.arabul@gmail.com">cuneyt.arabul@gmail.com</a></p>
+<p><a class="iletisim" href="mailto:cuneyt.arabul@gmail.com">cuneyt.arabul@gmail.com</a></p>
 
 </section>
+
+</main>
 
 <script>
   document.getElementById("backBtn").addEventListener("click", function () {
@@ -172,6 +219,38 @@
   });
   // Uygulamanın içinde açılınca Android'in donanım GERİ tuşu da geri götürsün (MainActivity → window.__tokumBack; yoksa uygulama arka plana alınırdı)
   window.__tokumBack = function () { if (document.referrer) history.back(); else window.location.href = "/"; return true; };
+  // Dile göre açılış (K04): uygulamanın dili (t1d-lang), yoksa telefonun dili. Türkçe dışında İngilizce bölüm açılır.
+  // Health Connect gerekçe ekranı #adim ile açar: Türkçe dışında İngilizce karşılığı (#steps).
+  (function () {
+    var dil = "";
+    try { dil = localStorage.getItem("t1d-lang") || ""; } catch (e) { /* depo yok */ }
+    dil = String(dil || navigator.language || "tr").slice(0, 2).toLowerCase();
+    if (dil === "tr") return;
+    var geri = document.getElementById("backBtn");
+    geri.setAttribute("aria-label", "Back"); geri.title = "Back";
+    var hedef = location.hash === "#adim" ? document.getElementById("steps") : (location.hash ? null : document.getElementById("en"));
+    if (!hedef) return;
+    // Adresin çapası da değişir: tarayıcının açılıştaki çapa kaydırması betikten SONRA çalışır, eski çapaya geri götürürdü.
+    try { history.replaceState(null, "", "#" + hedef.id); } catch (e) { /* adres değişmezse yalnız kaydırma */ }
+    hedef.scrollIntoView();
+  })();
+  // Başlık çubuğu: kaydırınca alt çizgi ve görünen bölümün adı (büyük başlık çubuğun altına girince)
+  (function () {
+    var ust = document.getElementById("ust"), ad = document.getElementById("ustAd");
+    var basliklar = [].slice.call(document.querySelectorAll("main h1"));
+    var bekliyor = false;
+    function guncelle() {
+      bekliyor = false;
+      // Çubuğun altındaki bölümün başlığı; o bölümün büyük başlığı hâlâ görünüyorsa çubuk boş kalır
+      var alt = ust.getBoundingClientRect().bottom, son = null;
+      basliklar.forEach(function (h) { if (h.getBoundingClientRect().top < alt + 40) son = h; });   // 40 px pay: çubuğun hemen altındaki başlık o bölümü açar
+      var metin = son && son.getBoundingClientRect().bottom <= alt ? son.textContent.split(" — ")[0] : "";
+      ust.classList.toggle("kaydi", window.scrollY > 4);
+      ad.textContent = metin;
+    }
+    window.addEventListener("scroll", function () { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } }, { passive: true });
+    guncelle();
+  })();
 </script>
 </body>
 </html>
