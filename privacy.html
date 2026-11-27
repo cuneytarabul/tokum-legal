@@ -67,10 +67,10 @@
 <main>
 
 <h1>Gizlilik Politikası — Tokum</h1>
-<p class="muted">Yürürlük tarihi: <strong>14.11.2026</strong> · Sürüm 2.6</p>
+<p class="muted">Yürürlük tarihi: <strong>27.11.2026</strong> · Sürüm 2.7</p>
 
 <div class="tldr">
-<strong>Özet:</strong> Tokum kayıtlarınızı (öğün günlüğü, favoriler, hedefler, profil) <strong>yalnızca kendi cihazınızda</strong> saklar. Bu verileri sunucularımıza göndermeyiz, görmeyiz, depolamayız. Hesap açmanız gerekmez. Yalnızca isteğe bağlı çevrimiçi özellikler (internet besin araması, barkod sorgusu, AI ile öğün analizi, besin etiketi okuma ve tarif içe aktarma) sınırlı veriyi ilgili servise gönderir; ayrıca abonelik durumunu doğrulamak için açılışta Google Play ve RevenueCat ile satın alma/cihaz bilgisi işlenir — hepsi aşağıda tek tek açıklanmıştır. Android'de isterseniz Health Connect'ten <strong>yalnızca günlük adım sayınızı</strong> okuruz; bu sayı saklanmaz ve cihazınızdan çıkmaz. <strong>Konum izni istemiyoruz; reklam ağı ve izleyici (tracker) kullanmıyoruz.</strong>
+<strong>Özet:</strong> Tokum kayıtlarınızı (öğün günlüğü, favoriler, hedefler, profil) <strong>yalnızca kendi cihazınızda</strong> saklar. Bu verileri sunucularımıza göndermeyiz, görmeyiz, depolamayız. Hesap açmanız gerekmez. Yalnızca isteğe bağlı çevrimiçi özellikler (internet besin araması, barkod sorgusu, AI ile öğün analizi, besin etiketi okuma, tarif içe aktarma ve AI sonucunu bildirme) sınırlı veriyi ilgili servise gönderir; ayrıca abonelik durumunu doğrulamak için açılışta Google Play ve RevenueCat ile satın alma/cihaz bilgisi işlenir — hepsi aşağıda tek tek açıklanmıştır. Android'de isterseniz Health Connect'ten <strong>yalnızca günlük adım sayınızı</strong> okuruz; bu sayı saklanmaz ve cihazınızdan çıkmaz. <strong>Konum izni istemiyoruz; reklam ağı ve izleyici (tracker) kullanmıyoruz.</strong>
 </div>
 
 <h2>1. Kimiz?</h2>
@@ -101,6 +101,7 @@
   <tr><td>AI öğün analizi (fotoğraf)</td><td data-l="Giden veri">Seçtiğiniz/çektiğiniz yemek fotoğrafı (küçültülmüş)</td><td data-l="Alıcı">Cloudflare Worker → Google Gemini</td><td data-l="Saklanıyor mu?">Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
   <tr><td>Besin etiketi okuma</td><td data-l="Giden veri">Çektiğiniz/seçtiğiniz etiket fotoğrafı (küçültülmüş)</td><td data-l="Alıcı">Cloudflare Worker → Google Gemini</td><td data-l="Saklanıyor mu?">Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
   <tr><td>Tarif içe aktarma</td><td data-l="Giden veri">Yapıştırdığınız malzeme metni ya da tarif fotoğrafı (küçültülmüş). Bağlantıyla aktarımda adresi Cloudflare Worker açar; sayfadan alınan malzeme listesi Gemini'ye gider.</td><td data-l="Alıcı">Cloudflare Worker → Google Gemini</td><td data-l="Saklanıyor mu?">Sunucumuzda saklanmaz. Google, kötüye kullanımı önlemek için 55 gün tutar; ürünlerini geliştirmek için kullanmaz.</td></tr>
+  <tr><td>AI sonucunu bildirme</td><td data-l="Giden veri">Seçtiğiniz neden, AI'ın bulduğu besinler (ad, gram, karbonhidrat), uygulama dili ve sürümü. Yazdığınız metin ve fotoğrafınız gitmez.</td><td data-l="Alıcı">Cloudflare Worker (yalnızca biz; Gemini'ye gitmez)</td><td data-l="Saklanıyor mu?">Sunucumuzda 180 gün tutulur, sonra kendiliğinden silinir. IP adresi saklanmaz. Yalnızca AI hatalarını düzeltmek için okunur.</td></tr>
 </table>
 <p>Barkod okuma <strong>cihazınızda</strong> yapılır: fotoğraf çözümlemesi tamamen uygulama içinde gerçekleşir, yalnızca çözülen numara sorgulanır. Uygulama <strong>kamera izni istemez</strong>; fotoğraf, sisteminizin kendi kamera/galeri seçicisiyle alınır.</p>
 
@@ -125,7 +126,8 @@
 <h2>6. Veri saklama, yedekleme ve silme</h2>
 <ul>
   <li>Verileriniz siz silene kadar cihazınızda kalır. Uygulamayı kaldırmak veya telefonu sıfırlamak verileri siler.</li>
-  <li>Uygulama içinden <em>Profil → Tüm Verileri Sıfırla</em> ile tamamını (tartı, su ve oruç kayıtları dahil) kalıcı olarak silebilirsiniz.</li>
+  <li>Uygulama içinden <em>Profil → Ayarlar → Tüm verileri sıfırla → Her şeyi sil</em> ile tamamını (tartı, su ve oruç kayıtları dahil) kalıcı olarak silebilirsiniz.</li>
+  <li>AI bildirimleri sunucumuzda 180 gün durur, sonra kendiliğinden silinir. Kimlik taşımadıkları için bir bildirimi kişiyle eşleştiremeyiz.</li>
   <li>Yedek alırsanız dosya sizin seçtiğiniz konuma gider; o kopyanın saklanması ve silinmesi sizin kontrolünüzdedir.</li>
   <li>Önceki sürümden kalan kayıtlar bu sürümde okunmaz ve ilk açılışta cihazdan silinir.</li>
 </ul>
@@ -150,10 +152,10 @@
 <section lang="en">
 
 <h1 id="en">Privacy Policy — Tokum (English)</h1>
-<p class="muted">Effective date: <strong>14 November 2026</strong> · Version 2.6</p>
+<p class="muted">Effective date: <strong>27 November 2026</strong> · Version 2.7</p>
 
 <div class="tldr">
-<strong>Summary:</strong> Tokum stores your records (meal diary, favorites, goals, profile) <strong>only on your own device</strong>. We never send, see or store them on our servers. No account is needed. Only optional online features (online food search, barcode lookup, and AI meal analysis, nutrition label reading and recipe import) send limited data to the related service, and subscription status is verified with Google Play and RevenueCat. On Android, if you choose, we read <strong>only your daily step count</strong> from Health Connect; it is not stored and never leaves your device. <strong>We do not ask for location permission and we use no ad networks or trackers.</strong>
+<strong>Summary:</strong> Tokum stores your records (meal diary, favorites, goals, profile) <strong>only on your own device</strong>. We never send, see or store them on our servers. No account is needed. Only optional online features (online food search, barcode lookup, AI meal analysis, nutrition label reading, recipe import and reporting an AI result) send limited data to the related service, and subscription status is verified with Google Play and RevenueCat. On Android, if you choose, we read <strong>only your daily step count</strong> from Health Connect; it is not stored and never leaves your device. <strong>We do not ask for location permission and we use no ad networks or trackers.</strong>
 </div>
 
 <h2>1. Who we are</h2>
@@ -169,6 +171,7 @@
   <li><strong>AI meal analysis</strong> — the meal text or the (resized) meal photo is sent through our Cloudflare Worker to Google Gemini, not stored on our servers. Google keeps prompts and responses for 55 days solely to detect and prevent abuse and does not use them to improve its products.</li>
   <li><strong>Nutrition label reading</strong> — the (resized) label photo you take or pick is sent through our Cloudflare Worker to Google Gemini, with the same terms as AI meal analysis.</li>
   <li><strong>Recipe import</strong> — the ingredient text you paste or the (resized) recipe photo is sent through our Cloudflare Worker to Google Gemini, with the same terms. For a link, our Worker opens the address; the ingredient list taken from the page goes to Gemini.</li>
+  <li><strong>Reporting an AI result</strong> — the reason you choose, the foods the AI found (name, grams, carbs), and the app language and version go to our Cloudflare Worker. What you typed and your photo are not sent, and nothing goes to Gemini. Reports are kept on our server for 180 days, then deleted automatically. IP addresses are not stored. We read reports only to fix AI errors.</li>
 </ul>
 
 <h2>3.1 Subscriptions &amp; purchases (Pro)</h2>
@@ -192,7 +195,8 @@
 <h2>6. Retention, backup and deletion</h2>
 <ul>
   <li>Your data stays on your device until you delete it. Uninstalling the app or resetting the phone deletes it.</li>
-  <li>You can permanently erase everything (including weigh-ins, water and fasting records) from inside the app via <em>Profile → Reset All Data</em>.</li>
+  <li>You can permanently erase everything (including weigh-ins, water and fasting records) from inside the app via <em>Profile → Settings → Reset all data → Delete everything</em>.</li>
+  <li>AI reports stay on our server for 180 days, then are deleted automatically. They carry no identity, so we cannot link a report to a person.</li>
   <li>If you create a backup, the file goes to the destination you choose; storing and deleting that copy is under your control.</li>
   <li>Records left from previous versions are not read by this version and are deleted from the device on first launch.</li>
 </ul>
